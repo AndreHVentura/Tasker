@@ -166,8 +166,7 @@ npm run dev
 ```bash
 npm run dev
 ```
-
-
+---
 # ENDPOINTS DA API
 
 ## Autenticação
@@ -199,36 +198,313 @@ DELETE /projects/:id
 ```
 ---
 
+# ENTIDADES
+
+### USER
+```typescript
+interface User {
+  id: string
+  name: string
+  email: string
+  role: UserRole
+  departmentId: string
+  locationId: string
+  active: boolean
+}
+```
+
+### TICKET
+```typescript
+interface Ticket {
+  id: string
+  title: string
+  description: string
+
+  type:
+    | "HARDWARE"
+    | "SOFTWARE"
+    | "SYSTEM_UPDATE"
+    | "NEW_SYSTEM"
+
+  requesterId: string
+
+  assignedTo?: string
+
+  departmentId: string
+  locationId: string
+
+  status: TicketStatus
+
+  attachments: Attachment[]
+
+  createdAt: Date
+  updatedAt: Date
+}
+```
+
+### PROJECT
+```typescript
+interface Project {
+  id: string
+
+  title: string
+
+  objective: string
+
+  company: string
+
+  departmentId: string
+
+  description: string
+
+  status: ProjectStatus
+
+  priority: Priority
+
+  phase: ProjectPhase
+
+  startDate: Date
+  endDate: Date
+
+  estimatedCost: number
+
+  visibility:
+    | "PUBLIC"
+    | "PRIVATE"
+
+  sprintCount: number
+
+  sprintDurationWeeks: number
+
+  ownerId: string
+
+  teamMembers: string[]
+
+  stakeholders: string[]
+}
+```
+
+### PROCESS
+```typescript
+interface Process {
+  id: string
+
+  projectId: string
+
+  title: string
+
+  description: string
+
+  backlog: Task[]
+
+  bpmnDiagram: string
+
+  flowchartDiagram: string
+
+  umlUseCase: string
+
+  umlClass: string
+
+  umlSequence: string
+}
+```
+
+### DOCUMENTATION
+```typescript
+interface Documentation {
+  id: string
+
+  projectId: string
+
+  version: string
+
+  overview: string
+
+  executionGuide: string
+
+  endpoints: Endpoint[]
+
+  architectureDiagram: string
+
+  infrastructureDiagram: string
+}
+```
+
+### TASK
+```typescript
+interface Task {
+  id: string
+
+  title: string
+
+  description: string
+
+  assigneeId?: string
+
+  priority: Priority
+
+  status: TaskStatus
+
+  sprint?: number
+}
+```
+---
+
 # PERFIS DE USUÁRIO
 
 | Perfil | Descrição | Permissões |
 |----------|----------|----------|
-| USER | Usuário comum | Abrir chamados Consultar chamados próprios Consultar histórico próprio Consultar arquivos enviados |
-| SUPERVISOR | Solicita novos sistemas | Solicitar manutenção de sistemas Solicitar criação de novos sistemas |
-| TECHNICIAN | Equipe de suporte | Visualizar chamados Assumir chamados Atribuir chamados Atualizar status Gerenciar tarefas próprias Consultar manuais Emitir relatórios |
-| DEVELOPER | Desenvolvedor | Visualizar projetos Visualizar processos Visualizar documentação Criar tarefas Assumir tarefas |
-| OWNER | Líder técnico | Criar projetos Editar projetos Editar processos Editar documentação |
-| MANAGER | Gestor master | Todas as permissões anteriores Criar usuários Editar usuários Inativar usuários Alterar roles Criar projetos Excluir projetos Gerenciar chamados Gerenciar desenvolvimento |
+| USER | Usuário comum | Abrir chamados, Consultar chamados próprios, Consultar histórico próprio, Consultar arquivos enviados |
+| SUPERVISOR | Solicita novos sistemas | Solicitar manutenção de sistemas, Solicitar criação de novos sistemas |
+| TECHNICIAN | Equipe de suporte | Visualizar chamados, Assumir chamados, Atribuir chamados, Atualizar status, Gerenciar tarefas próprias, Consultar manuais, Emitir relatórios |
+| DEVELOPER | Desenvolvedor | Visualizar projetos, Visualizar processos, Visualizar documentação, Criar tarefas, Assumir tarefas |
+| OWNER | Líder técnico | Criar projetos, Editar projetos, Editar processos, Editar documentação |
+| MANAGER | Gestor master | Todas as permissões anteriores, Criar usuários, Editar usuários, Inativar usuários, Alterar roles, Criar projetos, Excluir projetos, Gerenciar chamados, Gerenciar desenvolvimento |
+
+---
+
+# MATRIZ DE PERMISSÕES
+
+| Recurso                      |	User | Supervisor | Technician | Developer | Owner | Manager  |
+|------------------------------|-------|------------|------------|-----------|-------|----------|
+| Criar chamado                |	✅	 |  ✅ 	    |  ✅	     |  ✅	     |  ✅	 |  ✅      | 
+| Criar requisição             |	❌	 |  ✅	      |  ❌	     |  ❌	     |  ❌	 |  ✅      |
+| Visualizar chamados próprios |	✅	 |  ✅	      |  ✅	     |  ✅	     |  ✅	 |  ✅      |
+| Assumir chamado              |	❌	 |  ❌	      |  ✅	     |  ❌	     |  ❌	 |  ✅      |
+| Criar projeto                |	❌	 |  ❌	      |  ❌	     |  ❌	     |  ✅	 |  ✅      |
+| Editar projeto               |	❌	 |  ❌	      |  ❌	     |  ❌	     |  ✅	 |  ✅      |
+| Excluir projeto              |	❌	 |  ❌	      |  ❌	     |  ❌	     |  ❌	 |  ✅      |
+| Criar tarefa                 |	❌	 |  ❌	      |  ✅	     |  ✅	     |  ✅	 |  ✅      |
+| Editar processo              |	❌	 |  ❌	      |  ❌	     |  ❌	     |  ✅	 |  ✅      |
+| Editar documentação          |	❌	 |  ❌	      |  ❌	     |  ❌	     |  ✅	 |  ✅      |
+| Gerenciar usuários           |	❌	 |  ❌	      |  ❌	     |  ❌	     |  ❌	 |  ✅      |
 
 ---
 
 # REGRAS
 
+### R001
+Usuário comum somente pode criar:
+
+- HARDWARE
+- SOFTWARE
+  
+### R002
+Supervisor pode criar:
+- HARDWARE
+- SOFTWARE
+- SYSTEM_UPDATE
+- NEW_SYSTEM
+    
+### R003
+Chamados HARDWARE e SOFTWARE devem ser enviados automaticamente para TECHNICIAN.
+
+### R004
+Chamados SYSTEM_UPDATE devem ser enviados automaticamente para OWNER.
+
+### R005
+Chamados NEW_SYSTEM devem ser enviados automaticamente para MANAGER.
+
+### R006
+Ao criar um projeto criar automaticamente:
+```
+Process
+Documentation
+```
+vinculados ao projeto.
+
+### R007
+Todo processo deve possuir:
+
+- Kanban
+- Roadmap
+- BPMN
+- Fluxograma
+- UML Caso de Uso
+- UML Classe
+- UML Sequência
+
+### R008
+Toda documentação deve possuir:
+
+- Visão Geral
+- Product Backlog
+- Resumo das Sprints
+- Endpoints
+- Estrutura do Projeto
+- Banco de Dados
+  
+---
 
 # ROADMAP
-
-## Fase 1
+### Fase 1
 - Sistema de Chamados
 - Gestão de Usuários
   
-## Fase 2
+### Fase 2
 - Gestão de Projetos
 - Gestão de Processos
   
-## Fase 3
+### Fase 3
 - Documentação
 - Relatórios
   
-## Fase 4
+### Fase 4
 - Dashboard Analítico
 - Indicadores Avançados
+
+---
+
+# FLUXO DE TAREFAS
+
+## SUPORTE
+
+Estados permitidos:
+```
+TODO
+IN_PROGRESS
+PENDING
+DONE
+```
+Transições:
+```
+TODO → IN_PROGRESS
+IN_PROGRESS → PENDING
+PENDING → IN_PROGRESS
+IN_PROGRESS → DONE
+```
+Fluxograma:
+
+
+## Desenvolvimento
+
+Estados:
+```
+PLANNING
+ANALYSIS
+DEVELOPMENT
+TESTING
+DEPLOYMENT
+COMPLETED
+```
+Backlog:
+```
+BACKLOG
+SPRINT_BACKLOG
+IN_PROGRESS
+IN_REVIEW
+DONE
+```
+Transições:
+```
+BACKLOG
+↓
+SPRINT_BACKLOG
+↓
+IN_PROGRESS
+↓
+IN_REVIEW
+↓
+DONE
+```
+Fluxograma:
