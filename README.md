@@ -474,6 +474,9 @@ PENDING → IN_PROGRESS
 IN_PROGRESS → DONE
 ```
 Fluxograma:
+<div align="center">
+  <img src="./frontend/src/mermaid-diagram.png" width="700">
+</div>
 
 
 ## Desenvolvimento
@@ -508,3 +511,6 @@ IN_REVIEW
 DONE
 ```
 Fluxograma:
+<div align = center>
+   <img src="./frontend/src/mermaid-diagram(1).png" width="700">
+</div
