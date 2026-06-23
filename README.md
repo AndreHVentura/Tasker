@@ -475,7 +475,7 @@ IN_PROGRESS → DONE
 ```
 Fluxograma:
 <div align="center">
-  <img src="./frontend/src/mermaid-diagram.png" width="700">
+  <img src="./frontend/public/fluxo_suporte.png" width="700">
 </div>
 
 
@@ -512,5 +512,5 @@ DONE
 ```
 Fluxograma:
 <div align = center>
-   <img src="./frontend/src/mermaid-diagram(1).png" width="700">
+   <img src="./frontend/public/fluxo_desenvolvimento.png" width="700">
 </div
