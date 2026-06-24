@@ -1,7 +1,7 @@
 # TASKER
 
  <div align = center>
-   <img src="./frontend/public/tasker_banner.png" width="800">
+   <img src="./frontend/public/banner_tasker.png" width="800">
  </div>
 <p align="center">
   Sistema para gerenciamento de chamados, projetos, processos e documentação da equipe de TI.
