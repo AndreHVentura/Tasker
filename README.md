@@ -1,4 +1,4 @@
-# SGTI
+# TASKER
 
 <p align="left">
   Sistema para gerenciamento de chamados, projetos, processos e documentação da equipe de TI.
@@ -6,7 +6,7 @@
 
 # SOBRE O PROJETO
 
-O **SGTI** foi desenvolvido para centralizar os chamados de suporte alinhar requisições de sistemas e projetos de desenvolvimento mapeando processos corporativos e estruturando uma documentação técnica e fornecendo relatórios gerenciais.
+O **TASKER** foi desenvolvido para centralizar os chamados de suporte alinhar requisições de sistemas e projetos de desenvolvimento mapeando processos corporativos e estruturando uma documentação técnica e fornecendo relatórios gerenciais.
 Substituindo ferramentas externas como GLPI.
 
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
