@@ -367,17 +367,17 @@ interface Task {
 
 | Recurso                      |	User | Supervisor | Technician | Developer | Owner | Manager  |
 |------------------------------|-------|------------|------------|-----------|-------|----------|
-| Criar chamado                |	✅	 |  ✅ 	    |  ✅	     |  ✅	     |  ✅	 |  ✅      | 
-| Criar requisição             |	❌	 |  ✅	      |  ❌	     |  ❌	     |  ❌	 |  ✅      |
-| Visualizar chamados próprios |	✅	 |  ✅	      |  ✅	     |  ✅	     |  ✅	 |  ✅      |
-| Assumir chamado              |	❌	 |  ❌	      |  ✅	     |  ❌	     |  ❌	 |  ✅      |
-| Criar projeto                |	❌	 |  ❌	      |  ❌	     |  ❌	     |  ✅	 |  ✅      |
-| Editar projeto               |	❌	 |  ❌	      |  ❌	     |  ❌	     |  ✅	 |  ✅      |
-| Excluir projeto              |	❌	 |  ❌	      |  ❌	     |  ❌	     |  ❌	 |  ✅      |
-| Criar tarefa                 |	❌	 |  ❌	      |  ✅	     |  ✅	     |  ✅	 |  ✅      |
-| Editar processo              |	❌	 |  ❌	      |  ❌	     |  ❌	     |  ✅	 |  ✅      |
-| Editar documentação          |	❌	 |  ❌	      |  ❌	     |  ❌	     |  ✅	 |  ✅      |
-| Gerenciar usuários           |	❌	 |  ❌	      |  ❌	     |  ❌	     |  ❌	 |  ✅      |
+| Criar chamado                |  ✅  |     ✅ 	  |     ✅	   |    ✅	   |  ✅	 |    ✅    | 
+| Criar requisição             |  ❌  |     ✅	    |     ❌	   |    ❌	   |  ❌	 |    ✅    |
+| Visualizar chamados próprios | 	✅  |     ✅	    |     ✅	   |    ✅	   |  ✅	 |    ✅    |
+| Assumir chamado              |	❌  |     ❌	    |     ✅	   |    ❌	   |  ❌	 |    ✅    |
+| Criar projeto                |	❌  |     ❌	    |     ❌	   |    ❌	   |  ✅	 |    ✅    |
+| Editar projeto               |	❌  |     ❌	    |     ❌	   |    ❌	   |  ✅	 |    ✅    |
+| Excluir projeto              |	❌  |     ❌	    |     ❌	   |    ❌	   |  ❌	 |    ✅    |
+| Criar tarefa                 |	❌  |     ❌	    |     ✅	   |    ✅	   |  ✅	 |    ✅    |
+| Editar processo              |	❌  |     ❌	    |     ❌	   |    ❌	   |  ✅	 |    ✅    |
+| Editar documentação          |	❌  |     ❌	    |     ❌	   |    ❌	   |  ✅	 |    ✅    |
+| Gerenciar usuários           |	❌  |     ❌	    |     ❌    |     ❌    |  ❌	 |    ✅    |
 
 ---
 
