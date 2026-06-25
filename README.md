@@ -84,14 +84,14 @@ frontend/
   ├── components
   ├── layouts
   ├── pages
-  │
-  ├── Auth
-  ├── Dashboard
-  ├── Tickets
-  ├── Projects
-  ├── Processes
-  ├── Documentation
-  ├── Reports
+    │
+    ├── Auth
+    ├── Dashboard
+    ├── Tickets
+    ├── Projects
+    ├── Processes
+    ├── Documentation
+    ├── Reports
   │
   ├── hooks
   ├── services
@@ -104,20 +104,20 @@ backend/
   src
   │
   ├── modules
-  │
-  ├── users
-  ├── tickets
-  ├── projects
-  ├── processes
-  ├── documentation
-  ├── reports
+    │
+    ├── users
+    ├── tickets
+    ├── projects
+    ├── processes
+    ├── documentation
+    ├── reports
   │
   ├── shared
-  │
-  ├── database
-  ├── middlewares
-  ├── errors
-  ├── config
+    │
+    ├── database
+    ├── middlewares
+    ├── errors
+    ├── config
   │
   └── server.ts
 ```
