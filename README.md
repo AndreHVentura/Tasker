@@ -50,6 +50,99 @@ Substituindo o uso de ferramentas externas.
 
 ---
 
+# PERFIS DE USUÁRIO
+
+| Perfil     | Descrição               | Permissões                                                                                                                                                                        |
+|------------|-------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| USER       | Usuário comum           | Abrir chamados, Consultar chamados próprios, Consultar histórico próprio, Consultar arquivos enviados                                                                             |
+| SUPERVISOR | Solicita novos sistemas | Solicitar manutenção de sistemas, Solicitar criação de novos sistemas                                                                                                             |
+| TECHNICIAN | Equipe de suporte       | Visualizar chamados, Assumir chamados, Atribuir chamados, Atualizar status, Gerenciar tarefas próprias, Consultar manuais, Emitir relatórios                                      |
+| DEVELOPER  | Desenvolvedor           | Visualizar projetos, Visualizar processos, Visualizar documentação, Criar tarefas, Assumir tarefas                                                                                |
+| OWNER      | Líder técnico           | Criar projetos, Editar projetos, Editar processos, Editar documentação                                                                                                            |
+| MANAGER    | Gestor master           | Todas as permissões anteriores, Criar usuários, Editar usuários, Inativar usuários, Alterar roles, Criar projetos, Excluir projetos, Gerenciar chamados, Gerenciar desenvolvimento|
+
+---
+
+# MATRIZ DE PERMISSÕES
+
+| Recurso                      |	Usuário | Supervisor | Técnico | Desenvolvedor | Owner | Manager |
+|------------------------------|---------|------------|---------|---------------|-------|---------|
+| Criar chamado                | ✅      | ✅        | ✅      | ✅           | ✅    | ✅     | 
+| Criar requisição             | ❌      | ✅        | ❌      | ❌           | ❌    | ✅     |
+| Visualizar chamados próprios | ✅      | ✅        | ✅      | ✅           | ✅    | ✅     |
+| Assumir chamado              | ❌      | ❌        | ✅      | ❌           | ❌    | ✅     |
+| Criar projeto                | ❌      | ❌        | ❌      | ❌           | ✅    | ✅     |
+| Editar projeto               | ❌      | ❌        | ❌      | ❌           | ✅    | ✅     |
+| Excluir projeto              | ❌      | ❌        | ❌      | ❌           | ❌    | ✅     |
+| Criar tarefa                 | ❌      | ❌        | ✅      | ✅           | ✅    | ✅     |
+| Editar processo              | ❌      | ❌        | ❌      | ❌           | ✅    | ✅     |
+| Editar documentação          | ❌      | ❌        | ❌      | ❌           | ✅    | ✅     |
+| Gerenciar usuários           | ❌      | ❌        | ❌      | ❌           | ❌    | ✅     |
+
+---
+# FLUXO DE TAREFAS
+
+## SUPORTE
+
+Estados permitidos:
+```
+TODO
+IN_PROGRESS
+PENDING
+DONE
+```
+Transições:
+```
+TODO → IN_PROGRESS
+IN_PROGRESS → PENDING
+PENDING → IN_PROGRESS
+IN_PROGRESS → DONE
+```
+Fluxograma:
+<div align="center">
+  <img src="./frontend/public/fluxo_suporte.png" width="700">
+</div>
+
+
+## Desenvolvimento
+
+Estados:
+```
+PLANNING
+ANALYSIS
+DEVELOPMENT
+TESTING
+DEPLOYMENT
+COMPLETED
+```
+Backlog:
+```
+BACKLOG
+SPRINT_BACKLOG
+IN_PROGRESS
+IN_REVIEW
+DONE
+```
+Transições:
+```
+BACKLOG
+↓
+SPRINT_BACKLOG
+↓
+IN_PROGRESS
+↓
+IN_REVIEW
+↓
+DONE
+```
+Fluxograma:
+<div align = center>
+   <img src="./frontend/public/fluxo_desenvolvimento.png" width="700">
+</div>
+
+## Ciclo de vida da requisição
+---
+
 # REGRAS DE NEGÓCIO
 
 ### R001 
@@ -1295,99 +1388,6 @@ Base URL:
 GET    /api/reports/support             → supportReport() [TECHNICIAN, MANAGER]
 GET    /api/reports/development         → developmentReport() [OWNER, MANAGER]
 ```
----
-
-# PERFIS DE USUÁRIO
-
-| Perfil     | Descrição               | Permissões                                                                                                                                                                        |
-|------------|-------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| USER       | Usuário comum           | Abrir chamados, Consultar chamados próprios, Consultar histórico próprio, Consultar arquivos enviados                                                                             |
-| SUPERVISOR | Solicita novos sistemas | Solicitar manutenção de sistemas, Solicitar criação de novos sistemas                                                                                                             |
-| TECHNICIAN | Equipe de suporte       | Visualizar chamados, Assumir chamados, Atribuir chamados, Atualizar status, Gerenciar tarefas próprias, Consultar manuais, Emitir relatórios                                      |
-| DEVELOPER  | Desenvolvedor           | Visualizar projetos, Visualizar processos, Visualizar documentação, Criar tarefas, Assumir tarefas                                                                                |
-| OWNER      | Líder técnico           | Criar projetos, Editar projetos, Editar processos, Editar documentação                                                                                                            |
-| MANAGER    | Gestor master           | Todas as permissões anteriores, Criar usuários, Editar usuários, Inativar usuários, Alterar roles, Criar projetos, Excluir projetos, Gerenciar chamados, Gerenciar desenvolvimento|
-
----
-
-# MATRIZ DE PERMISSÕES
-
-| Recurso                      |	Usuário | Supervisor | Técnico | Desenvolvedor | Owner | Manager |
-|------------------------------|---------|------------|---------|---------------|-------|---------|
-| Criar chamado                | ✅      | ✅        | ✅      | ✅           | ✅    | ✅     | 
-| Criar requisição             | ❌      | ✅        | ❌      | ❌           | ❌    | ✅     |
-| Visualizar chamados próprios | ✅      | ✅        | ✅      | ✅           | ✅    | ✅     |
-| Assumir chamado              | ❌      | ❌        | ✅      | ❌           | ❌    | ✅     |
-| Criar projeto                | ❌      | ❌        | ❌      | ❌           | ✅    | ✅     |
-| Editar projeto               | ❌      | ❌        | ❌      | ❌           | ✅    | ✅     |
-| Excluir projeto              | ❌      | ❌        | ❌      | ❌           | ❌    | ✅     |
-| Criar tarefa                 | ❌      | ❌        | ✅      | ✅           | ✅    | ✅     |
-| Editar processo              | ❌      | ❌        | ❌      | ❌           | ✅    | ✅     |
-| Editar documentação          | ❌      | ❌        | ❌      | ❌           | ✅    | ✅     |
-| Gerenciar usuários           | ❌      | ❌        | ❌      | ❌           | ❌    | ✅     |
-
----
-
-# FLUXO DE TAREFAS
-
-## SUPORTE
-
-Estados permitidos:
-```
-TODO
-IN_PROGRESS
-PENDING
-DONE
-```
-Transições:
-```
-TODO → IN_PROGRESS
-IN_PROGRESS → PENDING
-PENDING → IN_PROGRESS
-IN_PROGRESS → DONE
-```
-Fluxograma:
-<div align="center">
-  <img src="./frontend/public/fluxo_suporte.png" width="700">
-</div>
-
-
-## Desenvolvimento
-
-Estados:
-```
-PLANNING
-ANALYSIS
-DEVELOPMENT
-TESTING
-DEPLOYMENT
-COMPLETED
-```
-Backlog:
-```
-BACKLOG
-SPRINT_BACKLOG
-IN_PROGRESS
-IN_REVIEW
-DONE
-```
-Transições:
-```
-BACKLOG
-↓
-SPRINT_BACKLOG
-↓
-IN_PROGRESS
-↓
-IN_REVIEW
-↓
-DONE
-```
-Fluxograma:
-<div align = center>
-   <img src="./frontend/public/fluxo_desenvolvimento.png" width="700">
-</div>
-
 ---
 
 # ROADMAP
