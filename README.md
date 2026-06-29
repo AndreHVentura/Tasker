@@ -10,7 +10,7 @@
 # SOBRE O PROJETO
 
 O **TASKER** foi desenvolvido para centralizar os chamados de suporte alinhar requisições de sistemas e projetos de desenvolvimento mapeando processos corporativos e estruturando uma documentação técnica e fornecendo relatórios gerenciais.
-Substituindo ferramentas externas como GLPI.
+Substituindo o uso de ferramentas externas.
 
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
@@ -53,26 +53,26 @@ Substituindo ferramentas externas como GLPI.
 # REGRAS DE NEGÓCIO
 
 ### R001 
-Usuário comum somente pode criar:
+Usuário comum somente pode criar chamados do tipo:
 
 - HARDWARE
 - SOFTWARE
   
 ### R002
-Supervisor pode criar:
+Supervisor pode criar chamados do tipo:
 - HARDWARE
 - SOFTWARE
 - SYSTEM_UPDATE
 - NEW_SYSTEM
     
 ### R003
-Chamados HARDWARE e SOFTWARE devem ser enviados automaticamente para TECHNICIAN.
+Chamados HARDWARE e SOFTWARE devem ser enviados automaticamente para TECHNICIAN (Técnico).
 
 ### R004
-Chamados SYSTEM_UPDATE devem ser enviados automaticamente para OWNER.
+Chamados SYSTEM_UPDATE devem ser enviados automaticamente para OWNER (Proprietário).
 
 ### R005
-Chamados NEW_SYSTEM devem ser enviados automaticamente para MANAGER.
+Chamados NEW_SYSTEM devem ser enviados automaticamente para MANAGER (Gestor).
 
 ### R006
 Ao criar um projeto criar automaticamente:
@@ -285,6 +285,552 @@ backend/src/
         └── env.ts
 ```
 
+---
+
+# ARQUITETURA SSD E PERSISTÊNCIA
+```text
+specs/
+├── business-rules/          ← regras de negócio versionadas por código R-*
+├── use-cases/               ← casos de uso por perfil e jornada
+├── api-contracts/           ← endpoints, DTOs, respostas e erros
+├── domain-models/           ← entidades, value objects e invariantes
+├── persistence/             ← schemas PostgreSQL, schemas MongoDB e migrations
+└── acceptance-tests/        ← critérios de aceite em linguagem de negócio
+```
+## Regras do fluxo
+
+- Toda feature inicia por uma spec em specs/use-cases.
+- Toda regra deve possuir identificador estável, exemplo: R-TICKET-08.
+- Todo endpoint deve apontar para um caso de uso, um DTO e uma regra de autorização.
+- Toda entidade deve concentrar comportamento de domínio e evitar modelo anêmico.
+- Todo código gerado deve respeitar as regras de Object Calisthenics descritas neste README.
+- Toda alteração de banco relacional deve possuir migration.
+- Toda alteração de documento MongoDB deve possuir schema versionado e estratégia de migração quando necessário.
+---
+
+# BANCO DE DADOS
+
+O sistema usa PostgreSQL para dados relacionais, transacionais e auditáveis, e MongoDB para conteúdos flexíveis, documentos técnicos, diagramas e estruturas que evoluem com frequência.
+
+
+| Banco      | Responsabilidade                                                                             | Exemplos                                                            |
+|------------|----------------------------------------------------------------------------------------------|---------------------------------------------------------------------|
+| PostgreSQL | Identidade, permissões, chamados, projetos, vínculos, auditoria e relatórios transacionais   | users, tickets, projects, project_members, role_audits              |
+| MongoDB    | Documentação, diagramas, anexos metadata-rich, snapshots de processos e estruturas flexíveis | documentation_documents, process_artifacts, knowledge_base_articles |
+
+## Critérios de decisão
+
+- Use PostgreSQL quando houver relacionamento forte, integridade referencial, filtros gerenciais ou necessidade de auditoria.
+- Use MongoDB quando o conteúdo for semi-estruturado, versionado, rico em blocos ou composto por diagramas/documentos.
+- Use IDs do PostgreSQL como referência dentro dos documentos MongoDB quando houver vínculo com entidade transacional.
+- Não duplique regras de negócio no MongoDB; os documentos complementam o domínio transacional.
+---
+# ESTRUTURA DOS MÓDULOS DE PERSISTÊNCIA
+
+### Backend com PostgreSQL e MongoDB
+
+```node
+backend/src/
+├── modules/
+│   ├── tickets/
+│   │   ├── domain/
+│   │   │   ├── Ticket.ts
+│   │   │   ├── TicketId.ts
+│   │   │   ├── TicketTitle.ts
+│   │   │   └── TicketTransitions.ts
+│   │   ├── application/
+│   │   │   ├── OpenTicketUseCase.ts
+│   │   │   ├── AssignTicketUseCase.ts
+│   │   │   └── UpdateTicketStatusUseCase.ts
+│   │   ├── infrastructure/
+│   │   │   ├── postgres/
+│   │   │   │   ├── TicketPostgresRepository.ts
+│   │   │   │   ├── TicketMapper.ts
+│   │   │   │   └── ticket.schema.ts
+│   │   │   └── mongo/
+│   │   │       ├── TicketAttachmentMongoRepository.ts
+│   │   │       ├── TicketAttachmentMapper.ts
+│   │   │       └── ticket-attachment.schema.ts
+│   │   ├── dto/
+│   │   ├── tickets.controller.ts
+│   │   └── tickets.routes.ts
+│   │
+│   ├── projects/
+│   │   ├── domain/
+│   │   ├── application/
+│   │   ├── infrastructure/
+│   │   │   ├── postgres/
+│   │   │   │   ├── ProjectPostgresRepository.ts
+│   │   │   │   ├── ProjectMemberPostgresRepository.ts
+│   │   │   │   └── project.schema.ts
+│   │   │   └── mongo/
+│   │   │       ├── ProjectSnapshotMongoRepository.ts
+│   │   │       └── project-snapshot.schema.ts
+│   │   ├── dto/
+│   │   ├── projects.controller.ts
+│   │   └── projects.routes.ts
+│   │
+│   ├── processes/
+│   │   ├── domain/
+│   │   ├── application/
+│   │   ├── infrastructure/
+│   │   │   ├── postgres/
+│   │   │   │   ├── ProcessPostgresRepository.ts
+│   │   │   │   ├── ProcessTaskPostgresRepository.ts
+│   │   │   │   └── process.schema.ts
+│   │   │   └── mongo/
+│   │   │       ├── ProcessArtifactMongoRepository.ts
+│   │   │       ├── DiagramMongoRepository.ts
+│   │   │       └── process-artifact.schema.ts
+│   │   ├── dto/
+│   │   ├── processes.controller.ts
+│   │   └── processes.routes.ts
+│   │
+│   ├── documentation/
+│   │   ├── domain/
+│   │   ├── application/
+│   │   ├── infrastructure/
+│   │   │   ├── postgres/
+│   │   │   │   ├── DocumentationIndexPostgresRepository.ts
+│   │   │   │   └── documentation-index.schema.ts
+│   │   │   └── mongo/
+│   │   │       ├── DocumentationMongoRepository.ts
+│   │   │       ├── DocumentationVersionMongoRepository.ts
+│   │   │       └── documentation.schema.ts
+│   │   ├── dto/
+│   │   ├── documentation.controller.ts
+│   │   └── documentation.routes.ts
+│   │
+│   └── users/
+│       ├── domain/
+│       ├── application/
+│       ├── infrastructure/
+│       │   └── postgres/
+│       │       ├── UserPostgresRepository.ts
+│       │       ├── RoleAuditPostgresRepository.ts
+│       │       └── user.schema.ts
+│       ├── dto/
+│       ├── users.controller.ts
+│       └── users.routes.ts
+│
+└── shared/
+    ├── database/
+    │   ├── postgres/
+    │   │   ├── postgres.client.ts
+    │   │   ├── postgres.module.ts
+    │   │   └── migrations/
+    │   └── mongo/
+    │       ├── mongo.client.ts
+    │       ├── mongo.module.ts
+    │       └── schemas/
+    ├── domain/
+    ├── middlewares/
+    └── config/
+```
+
+### Convenções dos módulos
+- domain: entidades, value objects, first-class collections e regras invariantes.
+- application: casos de uso orientados pela spec SSD.
+- infrastructure/postgres: repositórios relacionais, mappers e schemas transacionais.
+- infrastructure/mongo: repositórios documentais, schemas flexíveis e versionamento de documentos.
+- dto: contratos de entrada e saída da API.
+- *.controller.ts: adaptação HTTP, validação de autenticação e delegação para casos de uso.
+- *.routes.ts: mapeamento explícito das rotas do módulo.
+---
+# MODELO DE DADOS
+
+## PostgreSQL - Diagrama Entidade Relacionamento
+
+## MongoDB - Coleções documentais
+
+## Relação entre PostgreSQL e MongoDB
+- documentation_indexes.mongo_document_id aponta para documentation_documents._id.
+- process_artifacts.processId aponta para processes.id.
+- ticket_attachments.ticketId aponta para tickets.id.
+- knowledge_base_articles não depende de uma tabela transacional obrigatória, mas registra createdBy e updatedBy com IDs de users.
+
+### PostgreSQL - Schema Prisma
+
+```prisma
+// backend/src/shared/database/postgres/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── ENUMS ────────────────────────────────────────────────────
+
+enum UserRole {
+  USER
+  SUPERVISOR
+  TECHNICIAN
+  DEVELOPER
+  OWNER
+  MANAGER
+}
+
+enum TicketType {
+  HARDWARE
+  SOFTWARE
+  SYSTEM_UPDATE
+  NEW_SYSTEM
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  PENDING
+  DONE
+  CLOSED
+}
+
+enum ProjectStatus {
+  DRAFT
+  ACTIVE
+  ON_HOLD
+  COMPLETED
+  CANCELLED
+}
+
+enum ProjectPhase {
+  PLANNING
+  ANALYSIS
+  DEVELOPMENT
+  TESTING
+  DEPLOYMENT
+  COMPLETED
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum Visibility {
+  PUBLIC
+  PRIVATE
+}
+
+enum TaskStatus {
+  BACKLOG
+  SPRINT_BACKLOG
+  IN_PROGRESS
+  IN_REVIEW
+  DONE
+}
+
+// ─── MODELS ───────────────────────────────────────────────────
+
+model Department {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  code      String   @unique
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  users    User[]
+  tickets  Ticket[]
+  projects Project[]
+}
+
+model Location {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  building  String?
+  floor     String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  users   User[]
+  tickets Ticket[]
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         UserRole @default(USER)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id])
+
+  locationId String
+  location   Location @relation(fields: [locationId], references: [id])
+
+  ticketsOpened   Ticket[]        @relation("requester")
+  ticketsAssigned Ticket[]        @relation("assignee")
+  projectsOwned   Project[]       @relation("owner")
+  projectMembers  ProjectMember[]
+  tasksAssigned   ProcessTask[]   @relation("taskAssignee")
+  roleAuditsAs    RoleAudit[]     @relation("auditTarget")
+  roleAuditsBy    RoleAudit[]     @relation("auditActor")
+}
+
+model RoleAudit {
+  id           String   @id @default(uuid())
+  previousRole UserRole
+  newRole      UserRole
+  changedAt    DateTime @default(now())
+
+  userId     String
+  user       User   @relation("auditTarget", fields: [userId],     references: [id])
+  changedById String
+  changedBy  User   @relation("auditActor",  fields: [changedById], references: [id])
+}
+
+model Ticket {
+  id          String       @id @default(uuid())
+  title       String
+  description String
+  type        TicketType
+  status      TicketStatus @default(OPEN)
+  equipment   String?
+  systemName  String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  requesterId  String
+  requester    User   @relation("requester", fields: [requesterId],  references: [id])
+  assignedToId String?
+  assignedTo   User?  @relation("assignee",  fields: [assignedToId], references: [id])
+
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id])
+  locationId   String
+  location     Location   @relation(fields: [locationId],   references: [id])
+}
+
+model Project {
+  id                  String        @id @default(uuid())
+  title               String
+  objective           String
+  company             String
+  description         String
+  status              ProjectStatus @default(DRAFT)
+  priority            Priority      @default(MEDIUM)
+  phase               ProjectPhase  @default(PLANNING)
+  visibility          Visibility    @default(PUBLIC)
+  sprintCount         Int
+  sprintDurationWeeks Int
+  estimatedCost       Decimal       @db.Decimal(12, 2)
+  startDate           DateTime
+  endDate             DateTime
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  ownerId String
+  owner   User   @relation("owner", fields: [ownerId], references: [id])
+
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id])
+
+  members      ProjectMember[]
+  stakeholders ProjectStakeholder[]
+  processes    Process[]
+  docIndexes   DocumentationIndex[]
+}
+
+model ProjectMember {
+  projectId   String
+  userId      String
+  memberRole  String?
+  focalPoint  Boolean  @default(false)
+  joinedAt    DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id])
+  user    User    @relation(fields: [userId],    references: [id])
+
+  @@id([projectId, userId])
+}
+
+model ProjectStakeholder {
+  id        String @id @default(uuid())
+  name      String
+  role      String
+  sector    String
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id])
+}
+
+model Process {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  projectId String
+  project   Project       @relation(fields: [projectId], references: [id])
+  tasks     ProcessTask[]
+}
+
+model ProcessTask {
+  id          String     @id @default(uuid())
+  title       String
+  description String?
+  status      TaskStatus @default(BACKLOG)
+  priority    Priority   @default(MEDIUM)
+  position    Int        @default(0)
+  sprint      Int?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  processId  String
+  process    Process @relation(fields: [processId],  references: [id])
+  assigneeId String?
+  assignee   User?   @relation("taskAssignee", fields: [assigneeId], references: [id])
+}
+
+model DocumentationIndex {
+  id              String   @id @default(uuid())
+  mongoDocumentId String
+  version         String   @default("1.0.0")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id])
+}
+```
+---
+### MongoDB - Schema Mongoose
+
+```typescript
+// backend/src/shared/database/mongo/schemas/
+
+// ── process-artifact.schema.ts ────────────────────────────────
+import { Schema, model } from 'mongoose';
+
+const RoadmapItemSchema = new Schema({
+  milestone : { type: String, required: true },
+  dueDate   : { type: Date },
+  done      : { type: Boolean, default: false },
+}, { _id: false });
+
+const ProcessArtifactSchema = new Schema({
+  processId     : { type: String, required: true, unique: true, index: true },
+  projectId     : { type: String, required: true, index: true },
+  bpmnDiagram   : { type: String, default: '' },   // XML BPMN 2.0
+  flowchart     : { type: String, default: '' },   // XML / JSON
+  umlUseCase    : { type: String, default: '' },
+  umlClass      : { type: String, default: '' },
+  umlSequence   : { type: String, default: '' },
+  roadmap       : { type: [RoadmapItemSchema], default: [] },
+  schemaVersion : { type: Number, default: 1 },
+}, { timestamps: true });
+
+export const ProcessArtifact = model('ProcessArtifact', ProcessArtifactSchema);
+
+
+// ── documentation.schema.ts ───────────────────────────────────
+const SprintSummarySchema = new Schema({
+  sprintNumber : { type: Number, required: true },
+  summary      : { type: String },
+  deliverables : { type: [String], default: [] },
+}, { _id: false });
+
+const EndpointSchema = new Schema({
+  method      : { type: String, required: true },
+  path        : { type: String, required: true },
+  description : { type: String },
+  auth        : { type: Boolean, default: true },
+  roles       : { type: [String], default: [] },
+}, { _id: false });
+
+const DatabaseTableSchema = new Schema({
+  table       : { type: String },
+  primaryKey  : { type: String },
+  description : { type: String },
+}, { _id: false });
+
+const DocumentationSchema = new Schema({
+  projectId             : { type: String, required: true, index: true },
+  documentationIndexId  : { type: String, required: true, index: true },
+  version               : { type: String, default: '1.0.0' },
+  overview              : { type: String, default: '' },
+  executionGuide        : { type: String, default: '' },
+  productBacklog        : { type: String, default: '' },
+  sprintSummaries       : { type: [SprintSummarySchema],  default: [] },
+  endpoints             : { type: [EndpointSchema],       default: [] },
+  fileStructure         : { type: String, default: '' },
+  architectureDiagram   : { type: String, default: '' },
+  infrastructureDiagram : { type: String, default: '' },
+  databaseSchema        : { type: [DatabaseTableSchema],  default: [] },
+  schemaVersion         : { type: Number, default: 1 },
+}, { timestamps: true });
+
+export const Documentation = model('Documentation', DocumentationSchema);
+
+
+// ── ticket-attachment.schema.ts ───────────────────────────────
+const TicketAttachmentSchema = new Schema({
+  ticketId    : { type: String, required: true, index: true },
+  uploadedBy  : { type: String, required: true },
+  fileName    : { type: String, required: true },
+  mimeType    : { type: String, required: true },
+  sizeBytes   : { type: Number, required: true },
+  storageUrl  : { type: String, required: true },
+}, { timestamps: true });
+
+export const TicketAttachment = model('TicketAttachment', TicketAttachmentSchema);
+
+
+// ── knowledge-base-article.schema.ts ─────────────────────────
+const AttachmentSchema = new Schema({
+  fileName : { type: String },
+  url      : { type: String },
+  mimeType : { type: String },
+}, { _id: false });
+
+const KnowledgeBaseArticleSchema = new Schema({
+  title         : { type: String, required: true },
+  category      : { type: String, index: true },   // ex: 'HARDWARE', 'NETWORK'
+  content       : { type: String, required: true },
+  tags          : { type: [String], default: [], index: true },
+  createdBy     : { type: String, required: true },
+  updatedBy     : { type: String },
+  attachments   : { type: [AttachmentSchema], default: [] },
+  schemaVersion : { type: Number, default: 1 },
+}, { timestamps: true });
+
+export const KnowledgeBaseArticle = model('KnowledgeBaseArticle', KnowledgeBaseArticleSchema);
+```
+---
+# CONEXÃO COM BANCOS
+
+## PostgreSQL
+
+```typescript
+// backend/src/shared/database/postgres/postgres.client.ts
+import { PrismaClient } from '@prisma/client';
+
+const prisma = new PrismaClient();
+
+export default prisma;
+```
+---
+## MongoDB
+```typescript
+// backend/src/shared/database/mongo/mongo.client.ts
+import mongoose from 'mongoose';
+
+export async function connectMongo(): Promise<void> {
+  const uri = process.env.MONGO_URI;
+  if (!uri) throw new Error('MONGO_URI não definida');
+  await mongoose.connect(uri);
+}
+```
 ---
 
 # MÓDULOS E TIPOS
