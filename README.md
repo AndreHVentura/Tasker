@@ -534,7 +534,15 @@ backend/src/
 
 ## PostgreSQL - Diagrama Entidade Relacionamento
 
+<div align = center>
+   <img src="./frontend/public/tasker_der.png" width="700">
+</div>
+
 ## MongoDB - Coleções documentais
+
+<div align = center>
+   <img src="./frontend/public/tasker_dnr.png" width="700">
+</div>
 
 ## Relação entre PostgreSQL e MongoDB
 - documentation_indexes.mongo_document_id aponta para documentation_documents._id.
