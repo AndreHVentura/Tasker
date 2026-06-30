@@ -141,6 +141,11 @@ Fluxograma:
 </div>
 
 ## Ciclo de vida da requisição
+
+<div align = center>
+   <img src="./frontend/public/mapeamento_tasker.png" width="800">
+</div>
+
 ---
 
 # REGRAS DE NEGÓCIO
