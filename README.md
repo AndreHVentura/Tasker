@@ -540,7 +540,7 @@ backend/src/
 ## PostgreSQL - Diagrama Entidade Relacionamento
 
 <div align = center>
-   <img src="./frontend/public/tasker_der.png" width="1000">
+   <img src="./frontend/public/tasker_der1.png" width="1000">
 </div>
 
 ## MongoDB - Coleções documentais
