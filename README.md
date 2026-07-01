@@ -1,7 +1,7 @@
 # TASKER
 
  <div align = center>
-   <img src="./frontend/public/banner_tasker.png" width="800">
+   <img src="./frontend/public/banner_tasker.png" width="1000">
  </div>
 <p align="center">
   Sistema para gerenciamento de chamados, projetos, processos e documentação da equipe de TI.
@@ -100,7 +100,7 @@ IN_PROGRESS → DONE
 ```
 Fluxograma:
 <div align="center">
-  <img src="./frontend/public/fluxo_suporte.png" width="700">
+  <img src="./frontend/public/fluxo_suporte.png" width="1000">
 </div>
 
 
@@ -137,13 +137,13 @@ DONE
 ```
 Fluxograma:
 <div align = center>
-   <img src="./frontend/public/fluxo_desenvolvimento.png" width="700">
+   <img src="./frontend/public/fluxo_desenvolvimento.png" width="1000">
 </div>
 
 ## Ciclo de vida da requisição
 
 <div align = center>
-   <img src="./frontend/public/mapeamento_tasker.png" width="800">
+   <img src="./frontend/public/mapeamento_tasker1.png" width="1000">
 </div>
 
 ---
@@ -540,13 +540,13 @@ backend/src/
 ## PostgreSQL - Diagrama Entidade Relacionamento
 
 <div align = center>
-   <img src="./frontend/public/tasker_der.png" width="700">
+   <img src="./frontend/public/tasker_der.png" width="1000">
 </div>
 
 ## MongoDB - Coleções documentais
 
 <div align = center>
-   <img src="./frontend/public/tasker_dnr.png" width="700">
+   <img src="./frontend/public/tasker_dnr.png" width="1000">
 </div>
 
 ## Relação entre PostgreSQL e MongoDB
