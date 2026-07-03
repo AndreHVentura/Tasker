@@ -84,6 +84,16 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        tasker: {
+          black: "#141414",
+          orange: "#ff6700",
+          light: "#ebebeb",
+          silver: "#c0c0c0",
+          blue: "#3a6ea5",
+          navy: "#004e98",
+          panel: "#303030",
+          surface: "#232323",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",

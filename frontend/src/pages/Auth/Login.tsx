@@ -21,17 +21,17 @@ export default function Login() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#eaf1f8] p-4">
       <section className="grid min-h-[560px] w-full max-w-6xl overflow-hidden rounded-2xl bg-white shadow-2xl md:grid-cols-[1.2fr_0.8fr]">
-        <div className="relative hidden bg-[#0c3368] md:block">
+        <div className="relative hidden bg-tasker-surface md:block">
           <img src="/banner_tasker.png" alt="Tasker" className="absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-[#0c3368]/15" />
+          <div className="absolute inset-0 bg-tasker-surface/15" />
         </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col justify-center px-8 py-10 sm:px-14">
           <div className="mb-8">
-            <h1 className="text-3xl font-bold text-[#0c3368]">Bem-vindo de volta!</h1>
-            <h2 className="mt-2 text-2xl font-semibold text-[#0f4884]">Sign In</h2>
+            <h1 className="text-3xl font-bold text-tasker-surface">Bem-vindo de volta!</h1>
+            <h2 className="mt-2 text-2xl font-semibold text-tasker-surface">Sign In</h2>
             <p className="mt-3 text-sm text-zinc-600">
-              Acesse o TASKER para abrir chamados, consultar atendimentos e acompanhar suas solicitacoes.
+              Acesse o TASKER para abrir chamados, consultar atendimentos e acompanhar suas solicitações.
             </p>
           </div>
 
@@ -72,7 +72,7 @@ export default function Login() {
             </button>
           </div>
 
-          <Button type="submit" className="mt-8 h-12 rounded-full bg-[#0f4884] text-white hover:bg-[#0c3368]">
+          <Button type="submit" className="mt-8 h-12 rounded-full bg-tasker-orange text-white hover:bg-[#fe8f33]">
             Sign In
           </Button>
         </form>

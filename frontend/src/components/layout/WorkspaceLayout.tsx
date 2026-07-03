@@ -1,18 +1,23 @@
-import { ReactNode, useState } from "react";
-import { WorkspaceHeader } from "./WorkspaceHeader";
-import { WorkspaceSidebar } from "./WorkspaceSidebar";
-import { cn } from "@/lib/utils";
+import { ReactNode } from "react";
+import { BookOpen, History, Home, Search, SquarePen } from "lucide-react";
+import { TaskerShell } from "./TaskerShell";
 
 export function WorkspaceLayout({ children }: { children: ReactNode }) {
-  const [collapsed, setCollapsed] = useState(false);
-
   return (
-    <div className="min-h-screen bg-background">
-      <WorkspaceSidebar collapsed={collapsed} onToggle={() => setCollapsed((value) => !value)} />
-      <div className={cn("min-h-screen transition-all duration-300", collapsed ? "pl-20" : "pl-20 lg:pl-72")}>
-        <WorkspaceHeader />
-        <main className="mx-auto w-full max-w-7xl px-6 py-6">{children}</main>
-      </div>
-    </div>
+    <TaskerShell
+      title="Atendimento Tasker"
+      subtitle="Central de chamados"
+      homePath="/"
+      brandLabel="Tasker"
+      menuItems={[
+        { title: "Inicio", icon: Home, path: "/" },
+        { title: "Novo chamado", icon: SquarePen, path: "/tickets/new" },
+        { title: "Busca de chamados", icon: Search, path: "/tickets/search" },
+        { title: "Biblioteca", icon: BookOpen, path: "/library" },
+        { title: "Historico", icon: History, path: "/history" },
+      ]}
+    >
+      {children}
+    </TaskerShell>
   );
 }
