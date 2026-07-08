@@ -131,13 +131,37 @@ export function TaskerShell({
             </div>
 
             <div className="flex items-center gap-2">
-              {headerActions.map((action) => (
-                <Button key={action.path} asChild variant="ghost" size="icon" className="h-9 w-9 rounded-full hover:bg-muted">
-                  <Link to={action.path} aria-label={action.label}>
-                    <action.icon className="h-4 w-4" />
-                  </Link>
-                </Button>
-              ))}
+              {headerActions.length > 0 && (
+                <nav className="flex items-center gap-1 rounded-full bg-muted/70 p-1" aria-label="Troca de ambiente">
+                  {headerActions.map((action) => {
+                    const exactActivePath = headerActions.find((item) => location.pathname === item.path)?.path;
+                    const active = exactActivePath
+                      ? action.path === exactActivePath
+                      : action.path === homePath
+                        ? location.pathname === action.path
+                        : location.pathname === action.path || location.pathname.startsWith(`${action.path}/`);
+
+                    return (
+                      <Button
+                        key={action.path}
+                        asChild
+                        variant="ghost"
+                        className={cn(
+                          "h-9 rounded-full px-3 text-xs font-bold transition-colors sm:px-4",
+                          active
+                            ? "bg-foreground text-background shadow-sm hover:bg-foreground/90 hover:text-background"
+                            : "text-foreground hover:bg-background/80",
+                        )}
+                      >
+                        <Link to={action.path} aria-label={action.label} className="flex items-center gap-2">
+                          <action.icon className="h-4 w-4 shrink-0" />
+                          <span className="hidden sm:inline">{action.label}</span>
+                        </Link>
+                      </Button>
+                    );
+                  })}
+                </nav>
+              )}
               <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full hover:bg-muted" aria-label="Notificacoes">
                 <Bell className="h-4 w-4" />
               </Button>

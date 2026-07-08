@@ -1,6 +1,5 @@
 import { FileText, MapPin, Paperclip, UserRound } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -10,6 +9,13 @@ import {
 } from "@/components/ui/dialog";
 import { Ticket, ticketTypeLabel } from "@/domain/ticket/Ticket.types";
 import { ticketStatusLabel } from "@/domain/ticket/TicketStatus";
+import {
+  ticketBadgeStyle,
+  ticketIdStyle,
+  ticketStatusStyles,
+  ticketTypeStyles,
+} from "@/domain/ticket/TicketTagStyles";
+import { cn } from "@/lib/utils";
 
 interface TechnicianTicketDialogProps {
   ticket: Ticket | null;
@@ -25,9 +31,15 @@ export function TechnicianTicketDialog({ ticket, open, onOpenChange }: Technicia
       <DialogContent className="max-w-3xl rounded-md">
         <DialogHeader>
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary">{ticket.id}</Badge>
-            <Badge>{ticketTypeLabel[ticket.type]}</Badge>
-            <Badge variant="outline">{ticketStatusLabel[ticket.status]}</Badge>
+            <Badge variant="secondary" className={cn(ticketBadgeStyle, ticketIdStyle)}>
+              {ticket.id}
+            </Badge>
+            <Badge className={cn(ticketBadgeStyle, ticketTypeStyles[ticket.type])}>
+              {ticketTypeLabel[ticket.type]}
+            </Badge>
+            <Badge variant="outline" className={cn(ticketBadgeStyle, ticketStatusStyles[ticket.status])}>
+              {ticketStatusLabel[ticket.status]}
+            </Badge>
           </div>
           <DialogTitle className="pt-2 text-2xl">{ticket.title}</DialogTitle>
           <DialogDescription>{ticket.description}</DialogDescription>
@@ -46,6 +58,7 @@ export function TechnicianTicketDialog({ ticket, open, onOpenChange }: Technicia
                 {ticket.location} · {ticket.department}
               </p>
               <p>Categoria: {ticketTypeLabel[ticket.type]}</p>
+              <p>Responsavel: {ticket.assignedToName ?? "-"}</p>
               {ticket.equipment && <p>Equipamento: {ticket.equipment}</p>}
               {ticket.systemName && <p>Sistema: {ticket.systemName}</p>}
             </div>
@@ -73,11 +86,6 @@ export function TechnicianTicketDialog({ ticket, open, onOpenChange }: Technicia
               )}
             </div>
           </div>
-        </div>
-
-        <div className="flex justify-end gap-2">
-          <Button variant="outline">Atribuir a outro tecnico</Button>
-          <Button>Pegar chamado</Button>
         </div>
       </DialogContent>
     </Dialog>

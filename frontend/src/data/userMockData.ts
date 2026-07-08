@@ -26,6 +26,14 @@ export const mockUsers: CurrentUser[] = [
     location: "Predio Administrativo",
   },
   {
+    id: "technician-2",
+    name: "Bianca Reis",
+    email: "bianca.reis@tasker.local",
+    role: "TECHNICIAN",
+    department: "Suporte e Infraestrutura",
+    location: "Predio Administrativo",
+  },
+  {
     id: "developer-1",
     name: "Luana Costa",
     email: "luana.costa@tasker.local",

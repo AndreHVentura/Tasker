@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { BookText, ClipboardPlus, Code2, FileBarChart, FolderKanban, GitBranch, Home } from "lucide-react";
+import { BookText, Code2, FileBarChart, FolderKanban, GitBranch, Home, SquarePen, Wrench } from "lucide-react";
 import { TaskerShell } from "@/components/layout/TaskerShell";
 
 export function DevelopmentLayout({ children }: { children: ReactNode }) {
@@ -18,8 +18,8 @@ export function DevelopmentLayout({ children }: { children: ReactNode }) {
         { title: "Relatorios", icon: FileBarChart, path: "/development/reports" },
       ]}
       headerActions={[
-        { label: "Abrir chamado", icon: ClipboardPlus, path: "/tickets/new" },
-        { label: "Ambiente de desenvolvimento", icon: Code2, path: "/development" },
+        { label: "Novo chamado", icon: SquarePen, path: "/tickets/new" },
+        { label: "Área de trabalho", icon: Wrench, path: "/development" },
       ]}
     >
       {children}

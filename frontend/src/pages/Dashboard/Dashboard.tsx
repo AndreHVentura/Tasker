@@ -9,26 +9,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { WorkspaceLayout } from "@/components/layout/WorkspaceLayout";
 import { mockTickets } from "@/data/ticketMockData";
-import { Ticket, ticketTypeLabel, TicketType } from "@/domain/ticket/Ticket.types";
+import { Ticket, ticketTypeLabel } from "@/domain/ticket/Ticket.types";
 import { ticketStatusLabel } from "@/domain/ticket/TicketStatus";
+import { ticketBadgeStyle, ticketStatusStyles, ticketTypeStyles } from "@/domain/ticket/TicketTagStyles";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
 
 type ViewMode = "gallery" | "list";
-
-const typeStyles: Record<TicketType, string> = {
-  HARDWARE: "bg-[#ff3500] text-white",
-  SOFTWARE: "bg-[#0094ff] text-white",
-  NEW_SYSTEM: "bg-[#6900ff] text-white",
-  SYSTEM_UPDATE: "bg-[#00ffca] text-tasker-black",
-};
-
-const statusStyles: Record<Ticket["status"], string> = {
-  OPEN: "bg-white/10 text-tasker-light",
-  IN_PROGRESS: "bg-tasker-blue/25 text-white",
-  PENDING: "bg-tasker-orange/20 text-tasker-orange",
-  DONE: "bg-[#00ffca]/20 text-[#00ffca]",
-};
 
 const primaryFile = (ticket: Ticket) => ticket.attachments[0]?.fileName ?? "Sem anexo";
 
@@ -43,10 +30,10 @@ function TicketGalleryCard({ ticket }: { ticket: Ticket }) {
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <span className={cn("rounded-full px-3 py-1 text-xs font-bold", typeStyles[ticket.type])}>
+        <span className={cn(ticketBadgeStyle, ticketTypeStyles[ticket.type])}>
           {ticketTypeLabel[ticket.type]}
         </span>
-        <span className={cn("rounded-full px-3 py-1 text-xs font-semibold", statusStyles[ticket.status])}>
+        <span className={cn(ticketBadgeStyle, ticketStatusStyles[ticket.status])}>
           {ticketStatusLabel[ticket.status]}
         </span>
       </div>
@@ -68,10 +55,10 @@ function TicketListCard({ ticket }: { ticket: Ticket }) {
         <div className="min-w-0 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-semibold text-tasker-silver">{ticket.id}</span>
-            <span className={cn("rounded-full px-3 py-1 text-xs font-bold", typeStyles[ticket.type])}>
+            <span className={cn(ticketBadgeStyle, ticketTypeStyles[ticket.type])}>
               {ticketTypeLabel[ticket.type]}
             </span>
-            <span className={cn("rounded-full px-3 py-1 text-xs font-semibold", statusStyles[ticket.status])}>
+            <span className={cn(ticketBadgeStyle, ticketStatusStyles[ticket.status])}>
               {ticketStatusLabel[ticket.status]}
             </span>
           </div>

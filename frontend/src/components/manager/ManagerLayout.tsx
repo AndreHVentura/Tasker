@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { BarChart3, Code2, ClipboardPlus, Headphones, Home, Users } from "lucide-react";
+import { BarChart3, Home, SquarePen, Users, Wrench } from "lucide-react";
 import { TaskerShell } from "@/components/layout/TaskerShell";
 
 export function ManagerLayout({ children }: { children: ReactNode }) {
@@ -16,9 +16,8 @@ export function ManagerLayout({ children }: { children: ReactNode }) {
         { title: "Relatorios", icon: BarChart3, path: "/manager/reports" },
       ]}
       headerActions={[
-        { label: "Abrir chamado", icon: ClipboardPlus, path: "/tickets/new" },
-        { label: "Suporte tecnico", icon: Headphones, path: "/technician" },
-        { label: "Desenvolvimento", icon: Code2, path: "/development" },
+        { label: "Novo chamado", icon: SquarePen, path: "/tickets/new" },
+        { label: "Área de trabalho", icon: Wrench, path: "/manager" },
       ]}
     >
       {children}

@@ -1,36 +1,23 @@
 import { CalendarDays, MapPin, Paperclip } from "lucide-react";
 import { WorkspaceLayout } from "@/components/layout/WorkspaceLayout";
 import { mockTickets } from "@/data/ticketMockData";
-import { Ticket, ticketTypeLabel, TicketType } from "@/domain/ticket/Ticket.types";
+import { Ticket, ticketTypeLabel } from "@/domain/ticket/Ticket.types";
 import { TicketStatus, ticketStatusLabel } from "@/domain/ticket/TicketStatus";
+import { ticketBadgeStyle, ticketStatusStyles, ticketTypeStyles } from "@/domain/ticket/TicketTagStyles";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
 
 const columns: TicketStatus[] = ["DONE", "IN_PROGRESS", "OPEN"];
-
-const typeStyles: Record<TicketType, string> = {
-  HARDWARE: "bg-[#ff3500] text-white",
-  SOFTWARE: "bg-[#0094ff] text-white",
-  NEW_SYSTEM: "bg-[#6900ff] text-white",
-  SYSTEM_UPDATE: "bg-[#00ffca] text-tasker-black",
-};
-
-const statusStyles: Record<TicketStatus, string> = {
-  OPEN: "bg-white/10 text-tasker-light",
-  IN_PROGRESS: "bg-tasker-blue/25 text-white",
-  PENDING: "bg-tasker-orange/20 text-tasker-orange",
-  DONE: "bg-[#00ffca]/20 text-[#00ffca]",
-};
 
 function HistoryTicketCard({ ticket }: { ticket: Ticket }) {
   return (
     <article className="rounded-[1.5rem] border border-white/10 bg-tasker-surface p-5 text-white shadow-sm transition-all hover:-translate-y-1 hover:border-tasker-orange/60 hover:bg-tasker-black">
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-xs font-semibold text-tasker-silver">{ticket.id}</span>
-        <span className={cn("rounded-full px-3 py-1 text-xs font-bold", typeStyles[ticket.type])}>
+        <span className={cn(ticketBadgeStyle, ticketTypeStyles[ticket.type])}>
           {ticketTypeLabel[ticket.type]}
         </span>
-        <span className={cn("rounded-full px-3 py-1 text-xs font-semibold", statusStyles[ticket.status])}>
+        <span className={cn(ticketBadgeStyle, ticketStatusStyles[ticket.status])}>
           {ticketStatusLabel[ticket.status]}
         </span>
       </div>

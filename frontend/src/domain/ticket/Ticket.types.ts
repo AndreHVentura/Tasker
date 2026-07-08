@@ -30,6 +30,6 @@ export interface Ticket {
 export const ticketTypeLabel: Record<TicketType, string> = {
   HARDWARE: "Hardware",
   SOFTWARE: "Software",
-  SYSTEM_UPDATE: "Atualizacao/manutencao de sistema",
+  SYSTEM_UPDATE: "Atualizacao/manutencao",
   NEW_SYSTEM: "Novo sistema",
 };

@@ -2,10 +2,10 @@ import { ReactNode } from "react";
 import {
   BookOpen,
   ClipboardList,
-  ClipboardPlus,
   FileBarChart,
   Home,
   ListChecks,
+  SquarePen,
   Wrench,
 } from "lucide-react";
 import { TaskerShell } from "@/components/layout/TaskerShell";
@@ -26,8 +26,8 @@ export function TechnicianLayout({ children }: { children: ReactNode }) {
         { title: "Relatorios", icon: FileBarChart, path: "/technician/reports" },
       ]}
       headerActions={[
-        { label: "Abrir chamado", icon: ClipboardPlus, path: "/technician/new-ticket" },
-        { label: "Ambiente tecnico", icon: Wrench, path: "/technician" },
+        { label: "Novo chamado", icon: SquarePen, path: "/technician/new-ticket" },
+        { label: "Área de trabalho", icon: Wrench, path: "/technician" },
       ]}
     >
       {children}
